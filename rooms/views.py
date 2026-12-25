@@ -1,3 +1,22 @@
 from django.shortcuts import render
+from rooms.models import Category, Room, Booking
 
-# Create your views here.
+
+# Функція представлення головної сторніки
+def main_page(request):
+    rooms = Room.objects.all()
+    context = {
+        "rooms": rooms
+    }
+
+    return render(request, template_name="main_page.html", context=context)
+
+
+# Функція представлення сторінки з деталями конкретної кімнати 
+def room_detail(request, room_id):
+    room = Room.objects.get(id = room_id)
+    context = {
+        "room": room
+    }
+
+    return render(request, template_name="room_detail.html", context=context)
